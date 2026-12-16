@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EletroPro Academy — Cursos de Elétrica Online com Certificado</title>
+<meta name="description" content="Cursos online de elétrica, SPDA, NR10, projetos, comandos elétricos e manutenção com certificado, acesso vitalício e garantia de 7 dias.">
+<style>
+:root{
+  --navy:#0b1e3a; --navy2:#12294d; --yellow:#ffc400; --yellow2:#ffb300;
+  --ink:#17233b; --muted:#64748b; --bg:#f4f6fb; --card:#fff; --line:#e2e8f0;
+  --green:#16a34a; --red:#dc2626; --radius:16px;
+  --shadow:0 10px 30px rgba(11,30,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+
+/* ===== TOP BAR ===== */
+.topbar{background:var(--yellow);color:#1a1a1a;font-size:13px;font-weight:600}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.topbar a{text-decoration:underline}
+
+/* ===== HEADER ===== */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:60;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.header-in{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.2px}
+.logo .bolt{background:var(--yellow);color:var(--navy);width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:22px}
+.logo small{display:block;font-weight:600;font-size:10px;letter-spacing:2.5px;color:var(--yellow)}
+nav.main{display:flex;gap:20px;font-weight:600;font-size:14px}
+nav.main a{opacity:.92}
+nav.main a:hover{color:var(--yellow);opacity:1}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.searchbox{display:flex;background:#fff;border-radius:999px;overflow:hidden}
+.searchbox input{border:0;padding:9px 14px;width:170px;font-size:14px;outline:none;color:var(--ink)}
+.searchbox button{border:0;background:var(--yellow);color:var(--navy);font-weight:700;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font-weight:700;padding:11px 22px;font-size:15px;transition:.15s}
+.btn-yellow{background:var(--yellow);color:var(--navy)}
+.btn-yellow:hover{background:var(--yellow2);transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--navy)}
+.btn-sm{padding:8px 16px;font-size:13.5px}
+.cart-btn{position:relative;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:19px}
+.cart-btn:hover{background:rgba(255,255,255,.22)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+
+/* ===== HERO ===== */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#1d3a66 0,var(--navy) 55%);color:#fff;padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:42px;line-height:1.12;font-weight:800}
+.hero h1 .hl{color:var(--yellow)}
+.hero p{color:#c7d2e6;font-size:17px;margin:16px 0 24px;max-width:540px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:22px;margin-top:26px;font-size:13.5px;color:#aebdd4;flex-wrap:wrap}
+.hero-trust b{color:#fff}
+.featured-slide{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.featured-slide .thumb{height:200px;position:relative}
+.slide-body{padding:20px 22px 22px}
+.slide-body h3{font-size:20px;line-height:1.3;margin:4px 0 8px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.35)}
+.dots button.active{background:var(--yellow);width:26px;border-radius:99px}
+
+/* ===== STATS ===== */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:26px;padding-bottom:26px;text-align:center}
+.stat b{font-size:30px;color:var(--navy);display:block}
+.stat span{color:var(--muted);font-size:13.5px;font-weight:600;letter-spacing:.4px}
+
+/* ===== SECTIONS ===== */
+section.block{padding:56px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-size:30px;color:var(--navy)}
+.sec-head p{color:var(--muted);margin-top:4px}
+.eyebrow{color:#b8860b;font-weight:800;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;transition:.15s;cursor:pointer}
+.cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--yellow)}
+.cat-card .ico{font-size:34px;display:block;margin-bottom:8px}
+.cat-card b{display:block;font-size:15px;color:var(--navy)}
+.cat-card span{font-size:12.5px;color:var(--muted)}
+
+/* course cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.15s;position:relative}
+.ccard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{height:150px;position:relative;display:grid;place-items:center;color:#fff}
+.thumb .big-ico{font-size:58px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.thumb .cat-tag{position:absolute;left:12px;top:12px;background:rgba(11,30,58,.82);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
+.badge-off{position:absolute;right:12px;top:12px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.badge-free{position:absolute;right:12px;top:12px;background:var(--green);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.fav-btn{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:16px;color:#94a3b8}
+.fav-btn.on{color:var(--red)}
+.ccard-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;gap:12px;font-size:12.5px;color:var(--muted);font-weight:600}
+.stars{color:#f59e0b;font-size:13.5px}
+.ccard-body h3{font-size:16.5px;line-height:1.35;color:var(--navy);min-height:44px}
+.ccard-body h3 a:hover{color:#b8860b}
+.price-old{color:var(--muted);text-decoration:line-through;font-size:13px}
+.price-now{font-size:21px;font-weight:800;color:var(--navy)}
+.price-inst{font-size:12.5px;color:var(--muted)}
+.price-free{font-size:21px;font-weight:800;color:var(--green)}
+.ccard-ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:10px}
+
+/* filters */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.pill{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px}
+.pill:hover{border-color:var(--navy)}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sortsel{margin-left:auto;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;background:#fff}
+.empty-state{background:#fff;border:1px dashed #cbd5e1;border-radius:var(--radius);padding:44px 20px;text-align:center;color:var(--muted)}
+.empty-state b{color:var(--navy);display:block;font-size:18px;margin-bottom:6px}
+
+/* combos */
+.combo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.combo{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.combo:before{content:"⚡";position:absolute;right:-14px;bottom:-42px;font-size:190px;opacity:.10}
+.combo h3{font-size:24px;line-height:1.3;margin:6px 0 10px}
+.combo ul{list-style:none;margin:12px 0 18px;color:#c7d2e6;font-size:14.5px}
+.combo ul li{padding:3px 0}
+.combo ul li:before{content:"✓ ";color:var(--yellow);font-weight:800}
+.combo .price-now{color:var(--yellow);font-size:30px}
+.combo .price-old{color:#8ea3c2}
+
+/* benefits */
+.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px}
+.benefit .ico{font-size:30px}
+.benefit b{display:block;color:var(--navy);margin:8px 0 4px;font-size:16px}
+.benefit p{color:var(--muted);font-size:14px}
+
+/* testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.testi p{color:#334155;font-size:15px;margin:10px 0 16px}
+.testi-who{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.testi-who b{display:block;color:var(--navy);font-size:14.5px}
+.testi-who span{font-size:12.5px;color:var(--muted)}
+
+/* instructor */
+.instructor{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}
+.instructor .avatar{width:110px;height:110px;font-size:38px;border-radius:26px}
+.instructor h3{color:var(--navy);font-size:23px}
+.instructor p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:640px}
+.socials{display:flex;gap:9px;margin-top:14px}
+.socials a{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.socials a:hover{background:var(--yellow)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:17px 20px;font-weight:700;font-size:15.5px;color:var(--navy);display:flex;justify-content:space-between;gap:10px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s;color:#475569;font-size:14.5px}
+.faq-a div{padding:0 20px 18px}
+
+/* newsletter */
+.newsletter{background:var(--navy);color:#fff;border-radius:20px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.newsletter h2{font-size:26px}
+.newsletter p{color:#aebdd4;margin-top:6px;font-size:15px}
+.news-form{display:flex;gap:10px}
+.news-form input{flex:1;border-radius:999px;border:0;padding:13px 18px;font-size:15px;min-width:0}
+
+/* footer */
+footer{background:var(--navy);color:#aebdd4;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:48px 0 30px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer a{display:block;padding:3.5px 0;font-size:14px}
+footer a:hover{color:var(--yellow)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:18px 0;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pay-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pay-badges span{background:#fff;color:var(--navy);font-weight:800;font-size:11px;padding:3px 9px;border-radius:6px}
+.whats-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:70}
+
+/* ===== CART DRAWER ===== */
+.overlay{position:fixed;inset:0;background:rgba(11,30,58,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.drawer-head b{font-size:18px;color:var(--navy)}
+.icon-btn{background:var(--bg);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:15px}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 22px}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item .mini{width:64px;height:52px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:24px;color:#fff}
+.cart-item b{font-size:14px;color:var(--navy);display:block;line-height:1.3}
+.cart-item span{font-size:12.5px;color:var(--muted)}
+.rm-btn{margin-left:auto;background:none;border:0;color:var(--red);font-size:17px;align-self:flex-start}
+.drawer-foot{border-top:1px solid var(--line);padding:18px 22px;background:#fbfcfe}
+.total-row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+.total-row.big{font-size:21px;font-weight:800;color:var(--navy)}
+.drawer-foot p{font-size:12px;color:var(--muted);margin:8px 0 14px}
+
+/* ===== COURSE DETAIL ===== */
+.breadcrumb{font-size:13px;color:var(--muted);padding:18px 0 0}
+.breadcrumb a:hover{color:var(--navy);text-decoration:underline}
+.detail-hero{background:var(--navy);color:#fff;padding:26px 0 34px;margin-top:14px}
+.detail-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:34px;align-items:start}
+.detail-hero h1{font-size:33px;line-height:1.2;margin:10px 0 12px}
+.detail-hero .sub{color:#c7d2e6;font-size:16px;max-width:640px}
+.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.detail-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.detail-stats b{display:block;font-size:17px;color:var(--yellow)}
+.detail-stats span{font-size:12px;color:#aebdd4}
+.buy-card{background:#fff;color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 22px 44px rgba(0,0,0,.35);position:sticky;top:96px}
+.buy-card .thumb{border-radius:12px;height:150px;margin-bottom:18px}
+.guarantee{display:flex;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#166534;margin:16px 0}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:34px 0 24px;flex-wrap:wrap}
+.tab-btn{background:none;border:0;padding:12px 18px;font-weight:700;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab-btn.active{color:var(--navy);border-color:var(--yellow)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin:14px 0 8px}
+.learn-grid li{list-style:none;padding:5px 0;font-size:15px;color:#334155}
+.learn-grid li:before{content:"✓ ";color:var(--green);font-weight:800}
+.module{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;overflow:hidden}
+.module-head{width:100%;background:#f8fafc;border:0;padding:15px 18px;display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--navy);font-size:15px;text-align:left}
+.module-head span{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+.lesson{display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-top:1px solid var(--line);font-size:14px;color:#475569}
+.lesson .dur{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.lesson .play{color:var(--navy);margin-right:8px}
+.review-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+.review-card p{color:#334155;font-size:14.5px;margin-top:8px}
+
+/* ===== CHECKOUT ===== */
+.checkout-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:26px;align-items:start;padding:34px 0 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:18px}
+.panel h3{color:var(--navy);margin-bottom:16px;font-size:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+.field input:focus,.field select:focus{outline:2px solid var(--yellow);border-color:transparent}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pay-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pay-opt{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;background:#fff}
+.pay-opt.sel{border-color:var(--navy);background:#eff6ff}
+.pay-opt span{display:block;font-size:22px;margin-bottom:4px}
+.coupon-row{display:flex;gap:9px}
+.coupon-row input{flex:1;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;text-transform:uppercase;min-width:0}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+.summary-item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.success-box{text-align:center;padding:20px 0}
+.success-box .ok-ico{width:84px;height:84px;border-radius:50%;background:#dcfce7;color:var(--green);display:grid;place-items:center;font-size:42px;margin:0 auto 16px}
+.cert-preview{border:2px dashed var(--yellow2);border-radius:14px;padding:20px;margin-top:18px;background:#fffbeb;text-align:left}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:120;transition:.3s;box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* lote rápido: WhatsApp + barra fixa mobile */
+.btn-whats{background:#25d366;color:#fff}
+.btn-whats:hover{background:#1eb85a;transform:translateY(-1px)}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(11,30,58,.14);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:14px}
+.sticky-bar.on{display:flex}
+.sticky-bar .sb-info{min-width:0;flex:1}
+.sticky-bar .sb-title{display:block;font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-bar .sb-price{display:block;font-weight:800;font-size:17px;color:var(--navy)}
+@media(max-width:640px){
+  body.sb-on{padding-bottom:78px}
+  body.sb-on .whats-float{bottom:94px}
+}
+
+@media(max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid,.detail-grid,.checkout-grid{grid-template-columns:1fr}
+  .buy-card{position:static}
+  .instructor{grid-template-columns:1fr;text-align:center}
+  .instructor .socials{justify-content:center}
+  .instructor .avatar{margin:0 auto}
+  .newsletter{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .combo-grid,.testi-grid,.benefit-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .grid,.cat-grid,.combo-grid,.testi-grid,.benefit-grid,.stats .wrap{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:31px}
+  .detail-hero h1{font-size:25px}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .searchbox input{width:110px}
+  .f2,.pay-opts,.learn-grid,.detail-stats{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  nav.main{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>⚡ Semana do Eletricista: até 87% OFF em cursos selecionados</span>
+    <span>Atendimento WhatsApp seg–sáb, 8h–20h · <a href="#" onclick="verificarCertificado(event)">Verificar certificado</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#" onclick="mostrarHome(event)">
+      <span class="bolt">⚡</span>
+      <span>ELETROPRO<small>ACADEMY</small></span>
+    </a>
+    <nav class="main">
+      <a href="#" onclick="mostrarHome(event);setTimeout(()=>document.getElementById('cursos').scrollIntoView({behavior:'smooth'}),50)">CURSOS</a>
+      <a href="#" onclick="mostrarHome(event);setTimeout(()=>document.getElementById('combos').scrollIntoView({behavior:'smooth'}),50)">COMBOS</a>
+      <a href="#" onclick="mostrarHome(event);setTimeout(()=>document.getElementById('categorias').scrollIntoView({behavior:'smooth'}),50)">CATEGORIAS</a>
+      <a href="#" onclick="mostrarHome(event);setTimeout(()=>document.getElementById('professor').scrollIntoView({behavior:'smooth'}),50)">PROFESSOR</a>
+    </nav>
+    <div class="header-actions">
+      <form class="searchbox" onsubmit="buscar(event)">
+        <input id="searchInput" type="search" placeholder="Buscar curso..." aria-label="Buscar curso">
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+      <button class="btn btn-ghost btn-sm" onclick="toast('Área do aluno: faça login para acessar seus cursos (demonstração).')">ENTRAR</button>
+      <button class="btn btn-yellow btn-sm" onclick="modalConta()">CRIAR CONTA</button>
+      <button class="cart-btn" onclick="abrirCarrinho()" aria-label="Abrir carrinho">🛒<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="homeView">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--yellow)">Treinamentos avançados em elétrica</div>
+        <h1>Aprenda elétrica na prática e <span class="hl">dobre seu valor</span> no mercado</h1>
+        <p>Cursos online com certificado, projetos reais, planilhas prontas e suporte do professor. Do básico ao especialista em SPDA, NR10 e comandos elétricos.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-yellow" href="#cursos">VER TODOS OS CURSOS</a>
+          <a class="btn btn-ghost" href="#combos">VER COMBOS</a>
+        </div>
+        <div class="hero-trust">
+          <span>⭐ <b>4.9/5</b> avaliação média</span>
+          <span>🎓 <b>+12.000</b> alunos</span>
+          <span>🛡️ <b>7 dias</b> de garantia</span>
+        </div>
+      </div>
+      <div>
+        <div class="featured-slide" id="featuredSlide"></div>
+        <div class="dots" id="slideDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b data-count="12840">0</b><span>ALUNOS</span></div>
+      <div class="stat"><b data-count="16">0</b><span>CURSOS</span></div>
+      <div class="stat"><b data-count="3210">0</b><span>AVALIAÇÕES</span></div>
+      <div class="stat"><b data-count="9875">0</b><span>CERTIFICADOS EMITIDOS</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="categorias" style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Navegue por área</div>
+          <h2>Principais categorias</h2>
+        </div>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="gratis" style="padding-top:28px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Comece sem pagar</div>
+          <h2>Cursos gratuitos</h2>
+          <p>Mini-cursos de 1 a 5 horas para você conhecer o método antes de investir.</p>
+        </div>
+      </div>
+      <div class="grid" id="freeGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="cursos" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Catálogo completo</div>
+          <h2>Melhores cursos</h2>
+          <p id="catalogSub">Pagamento em até 12× no cartão, Pix ou boleto. Acesso vitalício.</p>
+        </div>
+      </div>
+      <div class="filters" id="filterBar"></div>
+      <div class="grid" id="courseGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <b>Nenhum curso encontrado</b>
+        Tente outra palavra ou limpe os filtros.
+        <div style="margin-top:14px"><button class="btn btn-navy btn-sm" onclick="limparFiltros()">Limpar filtros</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="combos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Economize mais</div>
+          <h2>Combos promocionais</h2>
+          <p>Juntamos os cursos mais procurados em pacotes com preço especial.</p>
+        </div>
+      </div>
+      <div class="combo-grid" id="comboGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:44px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Por que a EletroPro</div>
+          <h2>Estude com quem vive de elétrica</h2>
+        </div>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit"><span class="ico">♾️</span><b>Acesso vitalício</b><p>Comprou, é seu para sempre. Assista no seu ritmo, no celular, tablet ou computador.</p></div>
+        <div class="benefit"><span class="ico">🎓</span><b>Certificado digital</b><p>Certificado com código verificável ao concluir o curso, pronto para o LinkedIn e currículo.</p></div>
+        <div class="benefit"><span class="ico">📥</span><b>Materiais para download</b><p>Apostilas, planilhas de dimensionamento, checklists e projetos prontos para usar no trabalho.</p></div>
+        <div class="benefit"><span class="ico">🛡️</span><b>Garantia de 7 dias</b><p>Se não gostar, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Depoimentos</div>
+          <h2>Quem já estudou com a gente</h2>
+        </div>
+      </div>
+      <div class="testi-grid" id="testiGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="professor" style="padding-top:0">
+    <div class="wrap">
+      <div class="instructor">
+        <div class="avatar">RC</div>
+        <div>
+          <div class="eyebrow">Seu professor</div>
+          <h3>Ricardo Campos</h3>
+          <p>Engenheiro eletricista, 18 anos de campo entre indústria, subconcessionárias e obras prediais. Especialista em SPDA, proteção e projetos. Já formou mais de 12 mil alunos e ministra treinamentos in-company para construtoras e indústrias em todo o Brasil.</p>
+          <div class="socials">
+            <a href="#" aria-label="YouTube" onclick="toast('Canal no YouTube (demonstração)')">▶</a>
+            <a href="#" aria-label="Instagram" onclick="toast('Instagram (demonstração)')">◎</a>
+            <a href="#" aria-label="LinkedIn" onclick="toast('LinkedIn (demonstração)')">in</a>
+            <a href="#" aria-label="Facebook" onclick="toast('Facebook (demonstração)')">f</a>
+          </div>
+        </div>
+        <button class="btn btn-navy" onclick="filtrarCategoria('todos');document.getElementById('cursos').scrollIntoView({behavior:'smooth'})">VER CURSOS DO PROFESSOR</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Dúvidas frequentes</div>
+          <h2>Perguntas e respostas</h2>
+        </div>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="newsletter">
+        <div>
+          <h2>Receba um minicurso grátis no seu e-mail</h2>
+          <p>Checklist completo de inspeção SPDA (PDF) + aula introdutória de NR10. Sem spam.</p>
+        </div>
+        <form class="news-form" onsubmit="newsletter(event)">
+          <input type="email" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail">
+          <button class="btn btn-yellow" type="submit">QUERO RECEBER</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= COURSE DETAIL ================= -->
+<main id="detailView" class="hidden">
+  <div class="wrap">
+    <nav class="breadcrumb">
+      <a href="#" onclick="mostrarHome(event)">Início</a> / <a href="#" onclick="mostrarHome(event);setTimeout(()=>document.getElementById('cursos').scrollIntoView(),50)">Cursos</a> / <span id="bcTitle">Curso</span>
+    </nav>
+  </div>
+  <div class="detail-hero">
+    <div class="wrap detail-grid">
+      <div>
+        <span id="dCat" class="badge-free" style="position:static"></span>
+        <h1 id="dTitle"></h1>
+        <p class="sub" id="dSub"></p>
+        <div style="margin-top:12px;font-size:14px;color:#c7d2e6"><span class="stars" id="dStars"></span> <b style="color:#fff" id="dRating"></b> · <span id="dReviews"></span> avaliações · <span id="dStudents"></span> alunos</div>
+        <div class="detail-stats" id="dStats"></div>
+        <div class="tabs" style="border-color:rgba(255,255,255,.25);margin-bottom:0">
+          <button class="tab-btn active" style="color:#fff" data-tab="sobre" onclick="trocarTab(this)">Sobre</button>
+          <button class="tab-btn" style="color:#c7d2e6" data-tab="conteudo" onclick="trocarTab(this)">Conteúdo</button>
+          <button class="tab-btn" style="color:#c7d2e6" data-tab="professor" onclick="trocarTab(this)">Professor</button>
+          <button class="tab-btn" style="color:#c7d2e6" data-tab="avaliacoes" onclick="trocarTab(this)">Avaliações</button>
+        </div>
+      </div>
+      <div class="buy-card" id="buyCard"></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:60px">
+    <div class="tab-pane active" id="tab-sobre"></div>
+    <div class="tab-pane" id="tab-conteudo"></div>
+    <div class="tab-pane" id="tab-professor"></div>
+    <div class="tab-pane" id="tab-avaliacoes"></div>
+    <h2 style="color:var(--navy);margin:44px 0 18px">Cursos relacionados</h2>
+    <div class="grid" id="relatedGrid"></div>
+  </div>
+</main>
+
+<!-- ================= CHECKOUT ================= -->
+<main id="checkoutView" class="hidden">
+  <div class="wrap">
+    <nav class="breadcrumb"><a href="#" onclick="mostrarHome(event)">Início</a> / <span>Finalizar compra</span></nav>
+    <h1 style="color:var(--navy);font-size:30px;margin:14px 0 4px">Finalizar compra</h1>
+    <p style="color:var(--muted);margin-bottom:22px" id="ckIntro"></p>
+    <div class="checkout-grid">
+      <div>
+        <form id="checkoutForm" onsubmit="finalizar(event)">
+          <div class="panel">
+            <h3>1 · Seus dados</h3>
+            <div class="f2">
+              <div class="field"><label for="ckName">Nome completo *</label><input id="ckName" required placeholder="Ex.: Maria Silva"></div>
+              <div class="field"><label for="ckCpf">CPF *</label><input id="ckCpf" required placeholder="000.000.000-00"></div>
+            </div>
+            <div class="f2">
+              <div class="field"><label for="ckEmail">E-mail *</label><input id="ckEmail" type="email" required placeholder="voce@email.com"></div>
+              <div class="field"><label for="ckPhone">WhatsApp</label><input id="ckPhone" placeholder="(11) 99999-0000"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>2 · Forma de pagamento</h3>
+            <div class="pay-opts" id="payOpts">
+              <button type="button" class="pay-opt sel" data-pay="pix" onclick="selPay(this)"><span>◆</span>Pix<span class="price-inst" style="display:block">aprovação imediata</span></button>
+              <button type="button" class="pay-opt" data-pay="cartao" onclick="selPay(this)"><span>💳</span>Cartão<span class="price-inst" style="display:block">até 12×</span></button>
+              <button type="button" class="pay-opt" data-pay="boleto" onclick="selPay(this)"><span>🧾</span>Boleto<span class="price-inst" style="display:block">1–2 dias úteis</span></button>
+            </div>
+            <div id="payCartao" class="hidden" style="margin-top:16px">
+              <div class="field"><label>Número do cartão</label><input placeholder="0000 0000 0000 0000" maxlength="19" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/(.{4})/g,'$1 ').trim()"></div>
+              <div class="f2">
+                <div class="field"><label>Validade</label><input placeholder="MM/AA" maxlength="5"></div>
+                <div class="field"><label>CVC</label><input placeholder="123" maxlength="4"></div>
+              </div>
+              <div class="field"><label>Parcelas</label><select id="instSelect"></select></div>
+            </div>
+          </div>
+          <button class="btn btn-yellow" type="submit" style="width:100%;padding:16px;font-size:16px" id="payBtn">CONFIRMAR PAGAMENTO</button>
+          <button type="button" class="btn btn-whats" id="ckWhatsBtn" style="width:100%;padding:14px;font-size:15px;margin-top:10px" onclick="finalizarWhats()">💬 FINALIZAR PELO WHATSAPP</button>
+          <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px">🔒 Compra protegida · Garantia de 7 dias · Acesso liberado após a confirmação</p>
+          <p id="ckPayLinkNote" style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px"></p>
+        </form>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>Resumo do pedido</h3>
+          <div id="summaryItems"></div>
+          <div class="field" style="margin-top:16px">
+            <label>Cupom de desconto (teste: ELETRICA10)</label>
+            <div class="coupon-row">
+              <input id="couponInput" placeholder="ELEC10">
+              <button type="button" class="btn btn-outline btn-sm" onclick="aplicarCupom()">APLICAR</button>
+            </div>
+            <div class="msg" id="couponMsg"></div>
+          </div>
+          <div id="summaryTotals"></div>
+        </div>
+        <div class="guarantee" style="margin:0"><span style="font-size:22px">🛡️</span><span><b>Garantia incondicional de 7 dias.</b><br>Se não for para você, devolvemos 100% do valor.</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= SUCCESS ================= -->
+<main id="successView" class="hidden">
+  <div class="wrap" style="max-width:760px;padding:50px 20px 70px">
+    <div class="panel success-box">
+      <div class="ok-ico">✓</div>
+      <h2 style="color:var(--navy);font-size:27px">Compra realizada!</h2>
+      <p style="color:var(--muted);margin:10px 0 4px" id="successMsg"></p>
+      <p style="font-size:13px;color:var(--muted)">Pedido <b id="orderCode"></b> · Enviamos os dados de acesso para o seu e-mail.</p>
+      <div class="cert-preview">
+        <b style="color:var(--navy)">🎓 Seu certificado (prévia)</b>
+        <p style="font-size:14px;color:#475569;margin-top:8px" id="certText"></p>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px">Código de verificação: <b id="certCode"></b></p>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-yellow" onclick="mostrarHome();setTimeout(()=>document.getElementById('cursos').scrollIntoView(),50)">CONTINUAR ESTUDANDO</button>
+        <button class="btn btn-outline" onclick="toast('Área do aluno (demonstração)')">IR PARA MEUS CURSOS</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#" onclick="mostrarHome(event)" style="color:#fff">
+          <span class="bolt">⚡</span><span>ELETROPRO<small>ACADEMY</small></span>
+        </a>
+        <p style="font-size:14px;margin-top:14px;max-width:320px">Cursos práticos de elétrica para você entrar, crescer e se valorizar no mercado — com certificado e materiais prontos para o dia a dia.</p>
+        <p style="font-size:13px;margin-top:12px">Atendimento: seg–sáb, 8h–20h<br><span id="footEmail"></span></p>
+        <div class="pay-badges"><span>VISA</span><span>MASTERCARD</span><span>ELO</span><span>AMEX</span><span>PIX</span><span>BOLETO</span></div>
+      </div>
+      <div>
+        <h4>Cursos</h4>
+        <a href="#" onclick="filtrarCategoria('projetos');irCatalogo(event)">Projetos e Dimensionamentos</a>
+        <a href="#" onclick="filtrarCategoria('manutencao');irCatalogo(event)">Manutenção e Instalação</a>
+        <a href="#" onclick="filtrarCategoria('inspecoes');irCatalogo(event)">Inspeções, Laudos e Perícias</a>
+        <a href="#" onclick="filtrarCategoria('gestao');irCatalogo(event)">Orçamentos e Gestão</a>
+        <a href="#" onclick="filtrarCategoria('planilhas');irCatalogo(event)">Planilhas e Checklists</a>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <a href="#" onclick="toast('Página do professor (demonstração)')">Nossos professores</a>
+        <a href="#" onclick="verificarCertificado(event)">Verificar autenticidade do certificado</a>
+        <a href="#" onclick="toast('Termos de uso (demonstração)')">Termos de uso</a>
+        <a href="#" onclick="toast('Política de privacidade (demonstração)')">Privacidade</a>
+        <a href="#" onclick="toast('Fale conosco (demonstração)')">Fale conosco</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a id="footWhats" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="#" onclick="toast('Central de ajuda (demonstração)')">Central de ajuda</a>
+        <a href="#" onclick="toast('Política de reembolso: 7 dias (demonstração)')">Reembolso em 7 dias</a>
+        <a href="#" onclick="toast('Como funciona o certificado (demonstração)')">Como funciona o certificado</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footLegal"></span>
+      <span id="footDemo"></span>
+    </div>
+  </div>
+</footer>
+
+<a class="whats-float" id="whatsFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho de compras">
+  <div class="drawer-head"><b>🛒 Seu carrinho</b><button class="icon-btn" onclick="fecharCarrinho()" aria-label="Fechar">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- Barra fixa de compra (celular) -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sb-info"><span class="sb-title" id="sbTitle"></span><span class="sb-price" id="sbPrice"></span></div>
+  <button class="btn btn-yellow" id="sbBtn" style="flex:none">COMPRAR</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — EDITE AQUI (seus dados reais)
+   WhatsApp: só números, com DDI+DDD (ex.: 5511999990000)
+   ============================================================ */
+const CONFIG = {
+  whatsapp: "5511930417608",                  // ← TROQUE pelo seu WhatsApp
+  email: "anderson.rib.yb@gmail.com",        // ← TROQUE pelo seu e-mail
+  cnpj: "",                                  // ← seu CNPJ (deixe vazio enquanto não tiver empresa)
+  pagamentoLink: "",                          // ← link do SEU checkout próprio (ou deixe vazio p/ vender só pelo WhatsApp)
+  demo: true                                  // ← mude para false quando estiver tudo configurado
+};
+function whatsLink(msg){
+  const base = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g,"");
+  return msg ? base + "?text=" + encodeURIComponent(msg) : base;
+}
+function aplicarConfig(){
+  const emailEl = $("#footEmail");
+  if(emailEl) emailEl.innerHTML = `<a href="mailto:${CONFIG.email}" style="text-decoration:underline">${CONFIG.email}</a>`;
+  const fw = $("#footWhats"); if(fw) fw.href = whatsLink();
+  const wf = $("#whatsFloat"); if(wf) wf.href = whatsLink("Olá! Quero saber mais sobre os cursos da EletroPro Academy.");
+  const legal = $("#footLegal"); if(legal) legal.textContent = CONFIG.cnpj ? `© 2026 EletroPro Academy · CNPJ ${CONFIG.cnpj}` : "© 2026 EletroPro Academy · Todos os direitos reservados";
+  const demoEl = $("#footDemo"); if(demoEl) demoEl.textContent = CONFIG.demo ? "Site em demonstração — falta conectar o link de pagamento." : "";
+  const intro = $("#ckIntro"); if(intro) intro.textContent = CONFIG.demo
+    ? "Checkout de demonstração — ou finalize pelo WhatsApp e receba as instruções de pagamento."
+    : "Escolha como pagar: Pix, cartão em até 12× ou boleto. Se preferir, finalize pelo WhatsApp e receba as instruções de pagamento na hora.";
+  const note = $("#ckPayLinkNote");
+  if(note && CONFIG.pagamentoLink) note.innerHTML = `Prefere pagar na página segura? <a href="${CONFIG.pagamentoLink}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Pagar pelo link de pagamento →</a>`;
+}
+function linkPagamento(){ return CONFIG.pagamentoLink || ""; }
+function finalizarWhats(){
+  if(!cart.length){ toast("Seu carrinho está vazio."); return; }
+  const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+  const nome = val("ckName"), email = val("ckEmail"), tel = val("ckPhone");
+  const sub = totalCart(), t = totalFinal();
+  const lines = ["Olá! Quero finalizar minha compra na EletroPro Academy:", ""];
+  cart.forEach(it=>lines.push(`• ${tituloItem(it)} — ${brl(precoItem(it))}`));
+  lines.push("", `Subtotal: ${brl(sub)}`);
+  if(cupomPct>0) lines.push(`Cupom (${cupomPct*100}% OFF): − ${brl(sub-t)}`);
+  lines.push(`Total: ${brl(t)}`, "");
+  const meio = metodoPay==="pix" ? "Pix" : metodoPay==="cartao" ? "Cartão" : "Boleto";
+  lines.push(`Forma de pagamento: ${meio}`);
+  if(metodoPay==="cartao"){ const n = +(val("instSelect")||parcelas(t)); if(n>1) lines.push(`Parcelas: ${n}× de ${brl(t/n)}`); }
+  if(nome) lines.push(`Nome: ${nome}`);
+  if(email) lines.push(`E-mail: ${email}`);
+  if(tel) lines.push(`Meu WhatsApp: ${tel}`);
+  if(CONFIG.pagamentoLink) lines.push("", `Link de pagamento do site: ${CONFIG.pagamentoLink}`);
+  lines.push("", "Pode me enviar o link de pagamento, por favor?");
+  window.open(whatsLink(lines.join("\n")), "_blank");
+}
+function atualizarStickyBar(c){
+  if(!c) return;
+  $("#sbTitle").textContent = c.titulo;
+  $("#sbPrice").textContent = c.preco===0 ? "GRÁTIS" : brl(c.preco) + (c.precoAntigo > c.preco ? "  ·  de " + brl(c.precoAntigo) : "");
+  const btn = $("#sbBtn");
+  btn.textContent = c.preco===0 ? "ACESSAR GRÁTIS" : "COMPRAR AGORA";
+  btn.onclick = ()=>{ c.preco===0 ? acessarGratis(c.id) : comprarAgora(c.id); };
+  $("#stickyBar").classList.add("on");
+  document.body.classList.add("sb-on");
+}
+function esconderStickyBar(){
+  const bar = $("#stickyBar"); if(bar) bar.classList.remove("on");
+  document.body.classList.remove("sb-on");
+}
+
+/* ================= DADOS ================= */
+const CATS = {
+  projetos:{nome:"Projetos", ico:"📐", desc:"Dimensionamento e projetos"},
+  manutencao:{nome:"Manutenção", ico:"🔧", desc:"Instalação e execução"},
+  inspecoes:{nome:"Inspeções", ico:"🔍", desc:"Laudos, NR10 e perícias"},
+  gestao:{nome:"Gestão", ico:"💰", desc:"Orçamentos e marketing"},
+  planilhas:{nome:"Planilhas", ico:"📊", desc:"Checklists e apostilas"}
+};
+
+const COURSES = [
+{
+  id:"especialista-spda", titulo:"Especialista em SPDA e Aterramento", cat:"projetos", ico:"🌩️", grad:"linear-gradient(135deg,#312e81,#6d28d9)",
+  horas:120, aulas:364, alunos:5230, rating:4.9, reviews:842, preco:1297, precoAntigo:2597, nivel:"Avançado", tag:"Mais vendido",
+  sub:"Domine a NBR 5419 da norma ao projeto: análise de risco, métodos de proteção, laudos, projetos executivos e precificação de serviços de SPDA.",
+  aprende:["Fazer análise de risco e selecionar o nível de proteção (NPR)","Projetar SPDA estrutural, isolado e não isolado","Dimensionar e executar sistemas de aterramento","Elaborar laudos e relatórios de inspeção conforme NBR 5419","Projetar usando AutoCAD e ferramentas de cálculo","Precificar e vender serviços de SPDA com lucro"],
+  modulos:[
+    {t:"Fundamentos e norma NBR 5419", l:["História e estrutura da norma","Termos, definições e símbolos","Impactos de descargas atmosféricas","Panorama legal e responsabilidades"]},
+    {t:"Análise de risco e nível de proteção", l:["Cálculo de risco (R)","Escolha do NPR I–IV","Método das esferas rolantes","Massa de referência e volume de coleta"]},
+    {t:"Captores, descidas e equipotencialização", l:["Captores naturais e artificiais","Espaçamento de descidas","Equipotencialização e BEP/BAR","Proteção de estruturas metálicas"]},
+    {t:"Aterramento elétrico", l:["Malha de aterramento","Hastes e condutores","Medição com terrômetro","Aterramento em subestação e indústria"]},
+    {t:"Projeto executivo com AutoCAD", l:["Desenho da planta de cobertura","Detalhes construtivos","Memorial de cálculo","Orçamento do projeto"]},
+    {t:"Laudos, inspeções e estudos de caso", l:["Checklist de inspeção NBR 5419","Laudo completo passo a passo","Estudo: condomínio residencial","Estudo: indústria e posto de combustível","Precificação e negociação"]}
+  ]
+},
+{
+  id:"nr10-formacao", titulo:"Formação Especialista em NR10", cat:"inspecoes", ico:"🦺", grad:"linear-gradient(135deg,#7c2d12,#ea580c)",
+  horas:90, aulas:210, alunos:4110, rating:4.9, reviews:668, preco:1997, precoAntigo:3997, nivel:"Intermediário", tag:"Completo",
+  sub:"Formação completa em segurança em eletricidade: SEP, trabalho em altura, prontuário, análise de risco e documentação para empresas.",
+  aprende:["Aplicar a NR10 atualizada item a item","Elaborar prontuário elétrico da empresa","Fazer análise preliminar de risco (APR)","Trabalhar com SEP e alta tensão com segurança","Emitir certificados e ordens de serviço","Auditar instalações para conformidade"],
+  modulos:[
+    {t:"Introdução à NR10 e conceitos", l:["Estrutura da norma","Alta e baixa tensão","Choque elétrico e queimaduras","EPI e EPC essenciais"]},
+    {t:"Medidas de controle e procedimentos", l:["Desenergização e NR10 passo a passo","Sinalização e bloqueio","Ordem de serviço e permissão de trabalho","Trabalho em equipe e comunicação"]},
+    {t:"SEP e trabalho em altura", l:["Rede de distribuição","Trabalho em torres e postes","Resgate em altura","Ferramentas isoladas"]},
+    {t:"Prontuário e documentação", l:["Layout e esquemas unifilares","Laudos e relatórios","APR e PT na prática","Auditoria interna"]}
+  ]
+},
+{
+  id:"projetista-industrial", titulo:"Projetista de Instalações Elétricas Industriais", cat:"projetos", ico:"🏭", grad:"linear-gradient(135deg,#164e63,#0891b2)",
+  horas:60, aulas:148, alunos:2890, rating:5.0, reviews:410, preco:297, precoAntigo:697, nivel:"Intermediário", tag:"",
+  sub:"Projete instalações industriais completas: cargas, demanda, correção de fator de potência, quadros e diagramas unifilares.",
+  aprende:["Levantamento de cargas industriais","Cálculo de demanda e fator de potência","Dimensionamento de condutores e proteção","Projeto de quadros de distribuição","Diagramas unifilares profissionais","Planilha de orçamento do projeto"],
+  modulos:[
+    {t:"Cargas e demanda", l:["Levantamento de motores e cargas","Fator de demanda","Quadro de cargas"]},
+    {t:"Dimensionamento", l:["Condutores pela NBR 5410","Queda de tensão","Correção de FP com capacitores"]},
+    {t:"Quadros e diagramas", l:["Barramentos e disjuntores","Diagrama unifilar","Legendas e pranchas"]}
+  ]
+},
+{
+  id:"comandos-clp", titulo:"Comandos Elétricos e CLP", cat:"manutencao", ico:"🎛️", grad:"linear-gradient(135deg,#14532d,#16a34a)",
+  horas:20, aulas:86, alunos:6740, rating:4.9, reviews:1105, preco:37, precoAntigo:277, nivel:"Iniciante", tag:"-87%",
+  sub:"Certificação rápida em comandos elétricos e CLP: partida direta, estrela-triângulo, reversão e primeiros programas em CLP.",
+  aprende:["Ler diagramas de comando e potência","Montar partida direta e reversora","Partida estrela-triângulo passo a passo","Noções de CLP e linguagem ladder","Acionar motores com inversor de frequência","Diagnóstico de falhas em painéis"],
+  modulos:[
+    {t:"Fundamentos de comandos", l:["Contatores, relés e botoeiras","Leitura de diagramas","Partida direta"]},
+    {t:"Partidas de motores", l:["Estrela-triângulo","Reversão de giro","Soft-starter e inversor"]},
+    {t:"Introdução ao CLP", l:["Linguagem ladder","Entradas e saídas","Primeiro programa prático"]}
+  ]
+},
+{
+  id:"predial-residencial", titulo:"Projeto Elétrico Residencial", cat:"projetos", ico:"🏠", grad:"linear-gradient(135deg,#1e3a8a,#2563eb)",
+  horas:20, aulas:72, alunos:5920, rating:4.8, reviews:903, preco:37, precoAntigo:197, nivel:"Iniciante", tag:"",
+  sub:"Projete a parte elétrica completa de uma residência pela NBR 5410: circuitos, DR, DPS, quadros e orçamento para o cliente.",
+  aprende:["Previsão de cargas por ambiente","Divisão de circuitos terminais","Escolha de DR e DPS","Dimensionamento de condutores","Quadro de distribuição e diagramas","Orçamento fechado para o cliente"],
+  modulos:[
+    {t:"Norma e previsão de cargas", l:["NBR 5410 na prática","Tomadas e iluminação por cômodo"]},
+    {t:"Circuitos e proteção", l:["Divisão de circuitos","DR, DPS e disjuntores","Eletrodutos e condutores"]},
+    {t:"Projeto e orçamento", l:["Planta baixa elétrica","Diagrama unifilar","Planilha de materiais"]}
+  ]
+},
+{
+  id:"qualidade-energia", titulo:"Análise de Qualidade de Energia (ANEEL)", cat:"inspecoes", ico:"📉", grad:"linear-gradient(135deg,#500724,#be185d)",
+  horas:40, aulas:104, alunos:1540, rating:4.9, reviews:231, preco:79, precoAntigo:247, nivel:"Intermediário", tag:"",
+  sub:"Meça e corrija harmônicas, fator de potência e distúrbios conforme os módulos da ANEEL (PRODIST).",
+  aprende:["Módulos do PRODIST explicados","Uso do analisador de qualidade","Harmônicas e filtros passivos","Correção de fator de potência","Relatório técnico para a concessionária","Estudo de caso real em indústria"],
+  modulos:[
+    {t:"Fundamentos de qualidade de energia", l:["Tensão, frequência e distúrbios","PRODIST módulos 8 e 9"]},
+    {t:"Medição em campo", l:["Configurar o analisador","Pontos de medição","Coleta e tratamento de dados"]},
+    {t:"Correção e relatório", l:["Filtros e bancos de capacitores","Relatório conforme ANEEL"]}
+  ]
+},
+{
+  id:"subestacao-34kv", titulo:"Subestação ≤34,5 kV: Manutenção e Comissionamento", cat:"manutencao", ico:"⚡", grad:"linear-gradient(135deg,#422006,#ca8a04)",
+  horas:60, aulas:156, alunos:980, rating:4.9, reviews:154, preco:327, precoAntigo:897, nivel:"Avançado", tag:"",
+  sub:"Operação, manutenção preventiva e comissionamento de subestações de média tensão com segurança e método.",
+  aprende:["Componentes da subestação MT","Manutenção de transformadores","Ensaios e medições essenciais","Comissionamento passo a passo","Segurança em SEP aplicada","Plano de manutenção preventiva"],
+  modulos:[
+    {t:"Estrutura da subestação", l:["Transformadores e disjuntores","Chaves seccionadoras","Para-raios e muflas"]},
+    {t:"Manutenção preventiva", l:["Inspeção visual e termográfica","Ensaio de resistência de isolamento","Aperto e limpeza"]},
+    {t:"Comissionamento", l:["Testes de aceitação","Energização segura","Entrega técnica"]}
+  ]
+},
+{
+  id:"termografia", titulo:"Termografia em Instalações Elétricas", cat:"inspecoes", ico:"🌡️", grad:"linear-gradient(135deg,#7f1d1d,#ef4444)",
+  horas:40, aulas:98, alunos:2210, rating:5.0, reviews:322, preco:167, precoAntigo:497, nivel:"Intermediário", tag:"",
+  sub:"Use a câmera termográfica para detectar falhas antes que virem incêndio — e venda inspeções recorrentes.",
+  aprende:["Princípios da termografia","Interpretar termogramas","Inspeção em quadros e subestações","Laudo termográfico profissional","Como vender o serviço mês a mês","Estudos de caso com falhas reais"],
+  modulos:[
+    {t:"Fundamentos", l:["Radiação infravermelha","Emissividade","Câmeras e acessórios"]},
+    {t:"Inspeções na prática", l:["Quadros de distribuição","Motores e conexões","Subestação"]},
+    {t:"Laudo e vendas", l:["Classificação de anomalias","Relatório com fotos","Precificação do serviço"]}
+  ]
+},
+{
+  id:"dps-aterramento", titulo:"Aterramento Elétrico e DPS", cat:"projetos", ico:"🔌", grad:"linear-gradient(135deg,#134e4a,#0d9488)",
+  horas:40, aulas:110, alunos:1980, rating:4.9, reviews:287, preco:97, precoAntigo:297, nivel:"Intermediário", tag:"",
+  sub:"Sistemas de aterramento e proteção contra surtos: dimensionamento, instalação e medição corretos.",
+  aprende:["Tipos de aterramento (TN, TT, IT)","Dimensionar malhas e hastes","Escolher e coordenar DPS","Medir resistência com terrômetro","Aterramento em SPDA e subestação","Erros comuns que reprovam a instalação"],
+  modulos:[
+    {t:"Teoria do aterramento", l:["Resistividade do solo","Métodos de medição"]},
+    {t:"Execução", l:["Hastes e malhas","Caixa de inspeção","Equipotencialização"]},
+    {t:"DPS", l:["Classes I, II e III","Coordenação com disjuntores","Instalação no quadro"]}
+  ]
+},
+{
+  id:"vendas-whatsapp", titulo:"Venda de Serviços Elétricos no WhatsApp", cat:"gestao", ico:"💬", grad:"linear-gradient(135deg,#14532d,#22c55e)",
+  horas:20, aulas:64, alunos:3310, rating:5.0, reviews:512, preco:57, precoAntigo:197, nivel:"Iniciante", tag:"Novo",
+  sub:"Transforme conversas em orçamentos aprovados: roteiros de atendimento, follow-up e precificação no WhatsApp.",
+  aprende:["Perfil comercial que passa confiança","Roteiro de atendimento em 5 etapas","Modelos de mensagem prontos","Follow-up sem ser chato","Precificar em 3 minutos","Pedir avaliação e indicação"],
+  modulos:[
+    {t:"Base comercial", l:["Posicionamento no WhatsApp Business","Catálogo de serviços"]},
+    {t:"Atendimento que vende", l:["Qualificação do cliente","Orçamento rápido","Objeções e fechamento"]},
+    {t:"Pós-venda", l:["Cobrança elegante","Avaliações no Google","Indicações"]}
+  ]
+},
+{
+  id:"orcamento-lucro", titulo:"Orçamentos e Lucro para Eletricistas", cat:"gestao", ico:"🧮", grad:"linear-gradient(135deg,#4a044e,#a21caf)",
+  horas:16, aulas:58, alunos:2640, rating:4.8, reviews:398, preco:67, precoAntigo:227, nivel:"Iniciante", tag:"",
+  sub:"Pare de trabalhar de graça: precificação por hora técnica, materiais, deslocamento e margem de lucro na planilha.",
+  aprende:["Calcular sua hora técnica real","Montar orçamento profissional em PDF","Precificar instalação, manutenção e projeto","Embutir deslocamento e garantia","Negociar sem perder margem","Planilha pronta para usar hoje"],
+  modulos:[
+    {t:"Precificação", l:["Custos fixos e variáveis","Hora técnica","Margem e markup"]},
+    {t:"Orçamento profissional", l:["Modelo em PDF","Apresentação ao cliente"]},
+    {t:"Gestão financeira", l:["Fluxo de caixa simples","Reserva e impostos"]}
+  ]
+},
+{
+  id:"checklist-spda", titulo:"Pack de Checklists e Planilhas do Eletricista", cat:"planilhas", ico:"📋", grad:"linear-gradient(135deg,#1e293b,#475569)",
+  horas:8, aulas:24, alunos:7100, rating:4.9, reviews:980, preco:47, precoAntigo:147, nivel:"Iniciante", tag:"",
+  sub:"38 checklists imprimíveis (SPDA, NR10, subestação, DPS, geradores) e planilhas de orçamento e dimensionamento.",
+  aprende:["Checklist completo de inspeção SPDA","Checklist NR10 para empresas","Planilha de orçamento editável","Planilha de dimensionamento NBR 5410","Laudo modelo pronto","Organizar a documentação do cliente"],
+  modulos:[
+    {t:"Checklists de inspeção", l:["SPDA e aterramento","Capacitores e geradores","Subestação MT"]},
+    {t:"Planilhas", l:["Orçamento de serviços","Dimensionamento rápido","Ordem de serviço"]}
+  ]},
+/* gratuitos */
+{
+  id:"gratis-fator-potencia", titulo:"Correção de Fator de Potência — Aula 1", cat:"inspecoes", ico:"∑", grad:"linear-gradient(135deg,#0c4a6e,#0284c7)",
+  horas:5, aulas:18, alunos:8900, rating:4.8, reviews:640, preco:0, precoAntigo:0, nivel:"Iniciante", tag:"",
+  sub:"Mini-curso gratuito: entenda o fator de potência e veja um cálculo completo de banco de capacitores.",
+  aprende:["O que é reativo e por que ele custa caro","Ler a fatura de energia","Calcular o banco ideal","Exercício resolvido passo a passo"],
+  modulos:[{t:"Aula gratuita", l:["Conceitos essenciais","Cálculo completo","Exercício guiado"]}]
+},
+{
+  id:"gratis-transformador", titulo:"Dimensionamento de Transformadores", cat:"projetos", ico:"🔄", grad:"linear-gradient(135deg,#365314,#65a30d)",
+  horas:5, aulas:15, alunos:7600, rating:4.9, reviews:590, preco:0, precoAntigo:0, nivel:"Iniciante", tag:"",
+  sub:"Mini-curso gratuito: escolha o transformador certo pela demanda, sem superdimensionar e sem travar a obra.",
+  aprende:["Demanda vs potência instalada","Fator de potência no cálculo","Escolha de tap e impedância","Exemplo residencial e industrial"],
+  modulos:[{t:"Aula gratuita", l:["Conceitos","Método de cálculo","Exemplos práticos"]}]
+},
+{
+  id:"gratis-termografia-motores", titulo:"Termografia em Motores Elétricos", cat:"inspecoes", ico:"🌡️", grad:"linear-gradient(135deg,#831843,#db2777)",
+  horas:3, aulas:11, alunos:5400, rating:4.8, reviews:410, preco:0, precoAntigo:0, nivel:"Iniciante", tag:"",
+  sub:"Mini-curso gratuito: pontos quentes em motores e rolamentos explicados com imagens reais de campo.",
+  aprende:["Onde medir no motor","Temperaturas normais por classe","Sinais de falha em rolamentos","Fotoanálise de defeitos"],
+  modulos:[{t:"Aula gratuita", l:["Pontos de medição","Interpretação","Casos reais"]}]
+},
+{
+  id:"gratis-dps-basico", titulo:"DPS: Conceitos Básicos em 1 Hora", cat:"manutencao", ico:"🔌", grad:"linear-gradient(135deg,#713f12,#eab308)",
+  horas:1, aulas:6, alunos:9800, rating:4.7, reviews:720, preco:0, precoAntigo:0, nivel:"Iniciante", tag:"",
+  sub:"Aula gratuita rápida: o que é um surto, o que o DPS faz e onde ele entra no quadro.",
+  aprende:["O que é um surto de tensão","Classes de DPS","Onde instalar no quadro","Erro comum a evitar"],
+  modulos:[{t:"Aula gratuita", l:["Surto explicado","DPS na prática","Instalação correta"]}]
+}
+];
+
+const COMBOS = [
+{
+  id:"combo-eletricista", titulo:"COMBO ELETRICISTA COMPLETO", itens:["Projeto Elétrico Residencial (20h)","Comandos Elétricos e CLP (20h)","Aterramento e DPS (40h)","Pack de Checklists (8h)"], materiais:"4 cursos", horas:88, preco:147, precoAntigo:478,
+  cursos:["predial-residencial","comandos-clp","dps-aterramento","checklist-spda"]
+},
+{
+  id:"combo-especialista", titulo:"FORMAÇÃO ESPECIALISTA: SPDA + NR10", itens:["Especialista em SPDA e Aterramento (120h)","Formação NR10 (90h)","Termografia (40h)","Certificado de especialista"], materiais:"3 cursos", horas:250, preco:1697, precoAntigo:3891,
+  cursos:["especialista-spda","nr10-formacao","termografia"]
+}
+];
+
+const TESTIMONIALS = [
+ {nome:"Anderson R.", cidade:"Eletricista · SP", texto:"Fiz o SPDA e em dois meses fechei 3 laudos de condomínio. O material de campo é direto ao ponto, nada de enrolação."},
+ {nome:"Juliana M.", cidade:"Engenheira eletricista · MG", texto:"Precificava tudo no achismo. Com a planilha do curso de orçamentos, minha margem subiu de 15% para 45%."},
+ {nome:"Carlos T.", cidade:"Técnico de manutenção · PR", texto:"O curso de comandos e CLP destravou minha promoção. Estrela-triângulo e ladder explicados com bancada real."},
+ {nome:"Fernanda L.", cidade:"Autônoma · RJ", texto:"Achei que NR10 era só burocracia. O prontuário que montei com o curso foi aprovado na auditoria da empresa."},
+ {nome:"Marcos P.", cidade:"Eletricista predial · BA", texto:"O pack de checklists virou parte do meu trabalho: entrego laudo profissional e o cliente indica para o prédio inteiro."},
+ {nome:"Rafael S.", cidade:"Projetista jr. · RS", texto:"Saí do 'só faço instalação' para projetar. Hoje vendo o projeto antes da execução e ganho nas duas pontas."}
+];
+
+const FAQS = [
+ {q:"Os cursos têm certificado?", a:"Sim. Ao concluir 100% das aulas e a avaliação final, você recebe um certificado digital com código de verificação pública, válido para currículo, LinkedIn e processos seletivos."},
+ {q:"Por quanto tempo tenho acesso?", a:"Para sempre. Os cursos pagos têm acesso vitalício, incluindo atualizações futuras do conteúdo, sem taxa mensal."},
+ {q:"Como recebo o acesso depois da compra?", a:"Imediatamente após a confirmação do pagamento (Pix e cartão liberam na hora; boleto em 1–2 dias úteis), você recebe login e senha por e-mail."},
+ {q:"E se eu não gostar do curso?", a:"Você tem 7 dias de garantia incondicional. Basta enviar um e-mail e devolvemos 100% do valor pago, sem perguntas."},
+ {q:"Posso parcelar no cartão?", a:"Sim, em até 12× (nas compras acima de um valor mínimo). Também aceitamos Pix com aprovação imediata e boleto bancário."},
+ {q:"Os cursos servem para quem está começando do zero?", a:"Temos trilhas para iniciantes (20h, a partir de R$ 37) e formações avançadas para profissionais experientes. Cada curso indica o nível ideal na página."}
+];
+
+/* ================= UTILS ================= */
+const $ = s => document.querySelector(s);
+const brl = v => v===0 ? "GRATUITO" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const parcelas = v => { if(!v) return 0; const n = v>=500?12 : v>=200?6 : v>=100?4 : v>=50?3 : 2; return n; };
+const fmtInst = v => { const n=parcelas(v); return n>1 ? `em até ${n}× de ${brl(v/n).replace("R$","R$ ")} sem juros` : ""; };
+const offPct = c => c.precoAntigo> c.preco ? Math.round((1-c.preco/c.precoAntigo)*100) : 0;
+const stars = r => "★★★★★".slice(0,Math.round(r)) + "☆☆☆☆☆".slice(0,5-Math.round(r));
+const num = n => n.toLocaleString("pt-BR");
+const cursoPorId = id => COURSES.find(c=>c.id===id);
+
+let toastTimer;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3200); }
+
+/* ================= CARDS ================= */
+function cardHTML(c){
+  const off = offPct(c);
+  const noCart = cart.some(i=>i.id===c.id);
+  const isFav = favs.includes(c.id);
+  return `<article class="ccard">
+    <div class="thumb" style="background:${c.grad}">
+      <span class="cat-tag">${CATS[c.cat].nome.toUpperCase()}</span>
+      ${c.preco===0?`<span class="badge-free">GRATUITO</span>`: off?`<span class="badge-off">-${off}%</span>`:""}
+      <span class="big-ico">${c.ico}</span>
+      <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav('${c.id}',event)" aria-label="Favoritar">${isFav?'♥':'♡'}</button>
+    </div>
+    <div class="ccard-body">
+      <div class="meta"><span>⏱ ${c.horas}h</span><span>🎬 ${c.aulas} aulas</span><span>${c.nivel}</span></div>
+      <div class="stars">${stars(c.rating)} <span style="color:var(--ink);font-weight:700">${c.rating.toFixed(1).replace(".",",")}</span> <span style="color:var(--muted)">(${num(c.reviews)})</span></div>
+      <h3><a href="#" onclick="abrirCurso('${c.id}');return false">${c.titulo}</a></h3>
+      ${c.preco===0
+        ? `<div class="price-free">GRÁTIS</div><div class="price-inst">Acesso imediato com cadastro grátis</div>`
+        : `<div><span class="price-old">${brl(c.precoAntigo)}</span></div>
+           <div class="price-now">${brl(c.preco)}</div>
+           <div class="price-inst">${fmtInst(c.preco)}</div>`}
+      <div class="ccard-ctas">
+        ${c.preco===0
+          ? `<button class="btn btn-yellow btn-sm" style="grid-column:1/-1" onclick="acessarGratis('${c.id}')">ACESSAR GRÁTIS</button>`
+          : `<button class="btn ${noCart?'btn-outline':'btn-outline'} btn-sm" onclick="addCarrinho('${c.id}')" ${noCart?'disabled style="opacity:.55"':''}>${noCart?'✓ NO CARRINHO':'+ CARRINHO'}</button>
+             <button class="btn btn-yellow btn-sm" onclick="comprarAgora('${c.id}')">COMPRAR AGORA</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderCategorias(){
+  $("#catGrid").innerHTML = Object.entries(CATS).map(([k,c])=>{
+    const n = COURSES.filter(x=>x.cat===k).length;
+    return `<div class="cat-card" onclick="filtrarCategoria('${k}');document.getElementById('cursos').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0">
+      <span class="ico">${c.ico}</span><b>${c.nome}</b><span>${c.desc} · ${n} cursos</span></div>`;
+  }).join("");
+}
+
+function renderFree(){
+  $("#freeGrid").innerHTML = COURSES.filter(c=>c.preco===0).slice(0,4).map(cardHTML).join("");
+}
+
+let filtroCat = "todos", filtroBusca = "", filtroSort = "relevancia";
+function renderFiltros(){
+  const itens = [{k:"todos",nome:"Todos"}].concat(Object.entries(CATS).map(([k,v])=>({k,nome:v.nome})));
+  $("#filterBar").innerHTML =
+    itens.map(i=>`<button class="pill ${filtroCat===i.k?'active':''}" onclick="filtrarCategoria('${i.k}')">${i.nome}</button>`).join("")+
+    `<select class="sortsel" onchange="filtroSort=this.value;renderCatalogo()" aria-label="Ordenar">
+       <option value="relevancia" ${filtroSort==='relevancia'?'selected':''}>Mais relevantes</option>
+       <option value="preco-menor" ${filtroSort==='preco-menor'?'selected':''}>Menor preço</option>
+       <option value="preco-maior" ${filtroSort==='preco-maior'?'selected':''}>Maior preço</option>
+       <option value="avaliacao" ${filtroSort==='avaliacao'?'selected':''}>Melhor avaliação</option>
+       <option value="horas" ${filtroSort==='horas'?'selected':''}>Mais horas</option>
+     </select>`;
+}
+function filtrarCategoria(k){ filtroCat=k; renderFiltros(); renderCatalogo(); }
+function limparFiltros(){ filtroCat="todos"; filtroBusca=""; $("#searchInput").value=""; renderFiltros(); renderCatalogo(); }
+function irCatalogo(e){ e.preventDefault(); mostrarHome(); setTimeout(()=>document.getElementById('cursos').scrollIntoView({behavior:'smooth'}),60); }
+
+function renderCatalogo(){
+  let lista = COURSES.filter(c=>c.preco>0);
+  if(filtroCat!=="todos") lista = lista.filter(c=>c.cat===filtroCat);
+  if(filtroBusca){
+    const q = filtroBusca.toLowerCase();
+    lista = lista.filter(c=> (c.titulo+" "+c.sub+" "+CATS[c.cat].nome).toLowerCase().includes(q));
+  }
+  if(filtroSort==="preco-menor") lista=[...lista].sort((a,b)=>a.preco-b.preco);
+  if(filtroSort==="preco-maior") lista=[...lista].sort((a,b)=>b.preco-a.preco);
+  if(filtroSort==="avaliacao") lista=[...lista].sort((a,b)=>b.rating-a.rating || b.reviews-a.reviews);
+  if(filtroSort==="horas") lista=[...lista].sort((a,b)=>b.horas-a.horas);
+  $("#courseGrid").innerHTML = lista.map(cardHTML).join("");
+  $("#emptyState").classList.toggle("hidden", lista.length>0);
+  $("#courseGrid").classList.toggle("hidden", lista.length===0);
+}
+
+function renderCombos(){
+  $("#comboGrid").innerHTML = COMBOS.map(cb=>{
+    const off = Math.round((1-cb.preco/cb.precoAntigo)*100);
+    return `<div class="combo">
+      <span class="badge-off" style="position:static">-${off}% OFF</span>
+      <h3 style="margin-top:12px">${cb.titulo}</h3>
+      <div style="font-size:13px;color:#aebdd4;font-weight:700;letter-spacing:.5px">${cb.materiais.toUpperCase()} · ${cb.horas} HORAS TOTAIS</div>
+      <ul>${cb.itens.map(i=>`<li>${i}</li>`).join("")}</ul>
+      <div><span class="price-old">${brl(cb.precoAntigo)}</span></div>
+      <div class="price-now">${brl(cb.preco)}</div>
+      <div style="font-size:13px;color:#aebdd4;margin-bottom:18px">${fmtInst(cb.preco)} · ou Pix com aprovação imediata</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
+        <button class="btn btn-yellow" onclick="addCombo('${cb.id}')">ADICIONAR AO CARRINHO</button>
+        <button class="btn btn-ghost" onclick="comprarCombo('${cb.id}')">COMPRAR AGORA</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderTesti(){
+  $("#testiGrid").innerHTML = TESTIMONIALS.map(t=>{
+    const ini = t.nome.split(" ").map(p=>p[0]).slice(0,2).join("");
+    return `<div class="testi"><div class="stars">★★★★★</div><p>“${t.texto}”</p>
+      <div class="testi-who"><div class="avatar">${ini}</div><div><b>${t.nome}</b><span>${t.cidade}</span></div></div></div>`;
+  }).join("");
+}
+
+function renderFaq(){
+  $("#faqList").innerHTML = FAQS.map((f,i)=>`
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(${i})">${f.q}<span id="faqIco${i}">＋</span></button>
+      <div class="faq-a" id="faqA${i}"><div>${f.a}</div></div>
+    </div>`).join("");
+}
+function toggleFaq(i){
+  const el=$("#faqA"+i), open=el.style.maxHeight && el.style.maxHeight!=="0px";
+  document.querySelectorAll(".faq-a").forEach(x=>x.style.maxHeight="0px");
+  document.querySelectorAll("[id^=faqIco]").forEach(x=>x.textContent="＋");
+  if(!open){ el.style.maxHeight=el.scrollHeight+"px"; $("#faqIco"+i).textContent="−"; }
+}
+
+/* ================= HERO SLIDER ================= */
+let slideIdx = 0, slideTimer;
+const featured = COURSES.filter(c=>c.tag).slice(0,5);
+function renderSlide(){
+  const c = featured[slideIdx];
+  const off = offPct(c);
+  $("#featuredSlide").innerHTML = `
+    <div class="thumb" style="background:${c.grad};height:170px">
+      <span class="cat-tag">${CATS[c.cat].nome.toUpperCase()}</span>
+      ${off?`<span class="badge-off">-${off}% OFF</span>`:""}
+      <span class="big-ico" style="font-size:72px">${c.ico}</span>
+    </div>
+    <div class="slide-body">
+      <div class="stars">${stars(c.rating)} ${c.rating.toFixed(1).replace(".",",")} · ${num(c.alunos)} alunos</div>
+      <h3>${c.titulo}</h3>
+      <div><span class="price-old">${brl(c.precoAntigo)}</span> <span class="price-now">${brl(c.preco)}</span></div>
+      <div class="price-inst">${fmtInst(c.preco)}</div>
+      <div style="display:flex;gap:9px;margin-top:14px">
+        <button class="btn btn-yellow btn-sm" onclick="abrirCurso('${c.id}')">VER O CURSO</button>
+        <button class="btn btn-outline btn-sm" onclick="addCarrinho('${c.id}')">+ CARRINHO</button>
+      </div>
+    </div>`;
+  $("#slideDots").innerHTML = featured.map((_,i)=>`<button class="${i===slideIdx?'active':''}" onclick="irSlide(${i})" aria-label="Slide ${i+1}"></button>`).join("");
+}
+function irSlide(i){ slideIdx=i; renderSlide(); reiniciarSlide(); }
+function reiniciarSlide(){ clearInterval(slideTimer); slideTimer=setInterval(()=>{ slideIdx=(slideIdx+1)%featured.length; renderSlide(); },5200); }
+
+/* animação de contadores */
+function animarCounters(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const alvo=+el.dataset.count, ini=performance.now();
+    const passo=t=>{ const p=Math.min((t-ini)/1400,1); el.textContent=num(Math.round(alvo*(1-Math.pow(1-p,3))))+"+"; if(p<1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  });
+}
+
+/* ================= NAVEGAÇÃO ================= */
+function mostrarView(id){
+  ["homeView","detailView","checkoutView","successView"].forEach(v=>$("#"+v).classList.toggle("hidden", v!==id));
+  fecharCarrinho(); window.scrollTo({top:0});
+  if(id!=="detailView") esconderStickyBar();
+}
+function mostrarHome(e){ if(e) e.preventDefault(); mostrarView("homeView"); }
+function abrirCurso(id){
+  const c = cursoPorId(id); if(!c) return;
+  cursoAtual = c;
+  $("#bcTitle").textContent = c.titulo;
+  $("#dTitle").textContent = c.titulo;
+  $("#dSub").textContent = c.sub;
+  $("#dCat").textContent = (c.preco===0?"GRATUITO":CATS[c.cat].nome).toUpperCase();
+  $("#dCat").className = c.preco===0 ? "badge-free" : "badge-off";
+  $("#dCat").style.background = c.preco===0 ? "" : "var(--yellow)"; $("#dCat").style.color = c.preco===0 ? "" : "var(--navy)";
+  $("#dStars").textContent = stars(c.rating);
+  $("#dRating").textContent = c.rating.toFixed(1).replace(".",",");
+  $("#dReviews").textContent = num(c.reviews);
+  $("#dStudents").textContent = num(c.alunos);
+  $("#dStats").innerHTML = `
+    <div><b>⏱ ${c.horas}h</b><span>Carga horária</span></div>
+    <div><b>🎬 ${c.aulas} aulas</b><span>Vídeo e materiais</span></div>
+    <div><b>🎓 Certificado</b><span>Nível ${c.nivel}</span></div>
+    <div><b>♾️ Vitalício</b><span>Acesso para sempre</span></div>
+    <div><b>📥 Download</b><span>Apostilas e planilhas</span></div>
+    <div><b>🛡️ 7 dias</b><span>Garantia total</span></div>`;
+  /* buy card */
+  const off = offPct(c), noCart = cart.some(i=>i.id===c.id);
+  $("#buyCard").innerHTML = `
+    <div class="thumb" style="background:${c.grad}"><span class="big-ico">${c.ico}</span>${off?`<span class="badge-off">-${off}%</span>`:""}</div>
+    ${c.preco===0
+      ? `<div class="price-free" style="font-size:28px">GRÁTIS</div><div class="price-inst">Cadastro rápido, acesso imediato</div>`
+      : `<div><span class="price-old" style="font-size:15px">${brl(c.precoAntigo)}</span></div>
+         <div class="price-now" style="font-size:32px">${brl(c.preco)}</div>
+         <div class="price-inst">${fmtInst(c.preco)} · ou ${brl(c.preco)} no Pix</div>`}
+    <div class="guarantee"><span style="font-size:20px">🛡️</span><span><b>Resultado garantido ou seu dinheiro de volta</b> — 7 dias de garantia incondicional.</span></div>
+    ${c.preco===0
+      ? `<button class="btn btn-yellow" style="width:100%" onclick="acessarGratis('${c.id}')">ACESSAR GRÁTIS AGORA</button>`
+      : `<button class="btn btn-outline" style="width:100%;margin-bottom:10px" onclick="addCarrinho('${c.id}')" ${noCart?'disabled style="opacity:.55"':''}>${noCart?'✓ JÁ ESTÁ NO CARRINHO':'ADICIONAR AO CARRINHO'}</button>
+         <button class="btn btn-yellow" style="width:100%" onclick="comprarAgora('${c.id}')">COMPRAR AGORA</button>`}
+    <ul style="list-style:none;margin-top:18px;font-size:13.5px;color:#475569">
+      <li style="padding:4px 0">♾️ Acesso vitalício e atualizações</li>
+      <li style="padding:4px 0">📱 Assista no celular, tablet e PC</li>
+      <li style="padding:4px 0">📥 Materiais para download</li>
+      <li style="padding:4px 0">🎓 Certificado digital verificável</li>
+      <li style="padding:4px 0">💬 Suporte do professor</li>
+    </ul>`;
+  /* sobre */
+  $("#tab-sobre").innerHTML = `
+    <h2 style="color:var(--navy);font-size:24px;margin:26px 0 6px">O que você vai aprender</h2>
+    <ul class="learn-grid">${c.aprende.map(a=>`<li>${a}</li>`).join("")}</ul>
+    <h3 style="color:var(--navy);margin:26px 0 8px">Para quem é este curso</h3>
+    <p style="color:#334155;max-width:760px">Eletricistas, eletrotécnicos, engenheiros e profissionais de manutenção que querem aplicar o conteúdo na prática, com certificado e materiais prontos para usar no trabalho. Nível: <b>${c.nivel}</b>.</p>
+    <h3 style="color:var(--navy);margin:26px 0 8px">Como funciona</h3>
+    <p style="color:#334155;max-width:760px">Aulas em vídeo com liberação imediata após a confirmação do pagamento (os módulos podem ser liberados progressivamente). Baixe apostilas, planilhas e checklists, avance no seu ritmo e emita o certificado ao concluir.</p>
+    <div class="guarantee" style="max-width:760px;margin-top:22px"><span style="font-size:20px">🛡️</span><span><b>Garantia de 7 dias:</b> se não for para você, devolvemos 100% do valor investido.</span></div>`;
+  /* conteúdo */
+  let aulaN=0;
+  $("#tab-conteudo").innerHTML = `<h2 style="color:var(--navy);font-size:24px;margin:26px 0 4px">Conteúdo do curso</h2>
+    <p style="color:var(--muted);margin-bottom:18px">${c.modulos.length} módulos · ${c.aulas} aulas · ${c.horas}h de carga horária</p>` +
+    c.modulos.map((m,mi)=>`
+      <div class="module">
+        <button class="module-head" onclick="toggleModulo(this)">Módulo ${mi+1} — ${m.t}<span>${m.l.length} aulas ▾</span></button>
+        <div class="mod-body" ${mi>0?'style="display:none"':''}>
+          ${m.l.map(l=>{ aulaN++; const min=3+((aulaN*7)%35); return `<div class="lesson"><span><span class="play">▶</span>${l} ${mi===0&&aulaN===1&&c.preco===0?'<span class="badge-free" style="position:static;font-size:10px">PRÉVIA</span>':''}</span><span class="dur">${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')}</span></div>`;}).join("")}
+        </div>
+      </div>`).join("");
+  /* professor */
+  $("#tab-professor").innerHTML = `
+    <div class="instructor" style="margin-top:26px">
+      <div class="avatar">RC</div>
+      <div><h3>Ricardo Campos</h3>
+      <p>Engenheiro eletricista com 18 anos de experiência em indústria, subestações e projetos prediais. Especialista em SPDA e proteção de sistemas. Mais de 12 mil alunos formados.</p>
+      <div class="socials"><a href="#" onclick="toast('YouTube (demonstração)');return false">▶</a><a href="#" onclick="toast('Instagram (demonstração)');return false">◎</a><a href="#" onclick="toast('LinkedIn (demonstração)');return false">in</a></div></div>
+      <div style="text-align:center"><b style="font-size:24px;color:var(--navy)">${num(c.alunos*3)}+</b><div style="font-size:12.5px;color:var(--muted)">alunos orientados</div></div>
+    </div>`;
+  /* avaliações */
+  const nomes=[["Anderson R.","Eletricista"],["Juliana M.","Engenheira"],["Carlos T.","Técnico"],["Fernanda L.","Autônoma"],["Marcos P.","Projetista"]];
+  $("#tab-avaliacoes").innerHTML = `<h2 style="color:var(--navy);font-size:24px;margin:26px 0 4px">Avaliações dos alunos</h2>
+    <p style="color:var(--muted);margin-bottom:18px"><span class="stars">${stars(c.rating)}</span> <b style="color:var(--ink)">${c.rating.toFixed(1).replace(".",",")}</b> de média · ${num(c.reviews)} avaliações</p>` +
+    nomes.slice(0,3).map((n,i)=>{ const ini=n[0].split(" ").map(p=>p[0]).join(""); const txts=[
+      "Conteúdo direto ao ponto, com exemplos de campo que uso no trabalho toda semana. Melhor custo-benefício que já encontrei.",
+      "As planilhas e checklists do curso já se pagaram no primeiro serviço. Suporte do professor responde rápido.",
+      "Explicações claras, sem enrolação. Recomendo para quem quer sair do básico e cobrar mais caro pelo serviço."];
+      return `<div class="review-card"><div class="testi-who"><div class="avatar">${ini}</div><div><b style="color:var(--navy)">${n[0]}</b><div style="font-size:12px;color:var(--muted)">${n[1]}</div></div><span class="stars" style="margin-left:auto">★★★★★</span></div><p>${txts[i]}</p></div>`;}).join("");
+  /* relacionados */
+  $("#relatedGrid").innerHTML = COURSES.filter(x=>x.id!==c.id && (x.cat===c.cat || x.preco>0)).slice(0,4).map(cardHTML).join("");
+  document.querySelectorAll(".tab-btn").forEach((b,i)=>{ b.classList.toggle("active", i===0); b.style.color = i===0?"#fff":"#c7d2e6"; });
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active")); $("#tab-sobre").classList.add("active");
+  mostrarView("detailView");
+  atualizarStickyBar(c);
+}
+let cursoAtual=null;
+function trocarTab(btn){
+  document.querySelectorAll(".tab-btn").forEach(b=>{ b.classList.remove("active"); b.style.color="#c7d2e6"; });
+  btn.classList.add("active"); btn.style.color="#fff";
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+  $("#tab-"+btn.dataset.tab).classList.add("active");
+}
+function toggleModulo(btn){ const b=btn.nextElementSibling; b.style.display = b.style.display==="none" ? "" : "none"; }
+
+/* ================= CARRINHO ================= */
+let cart = JSON.parse(localStorage.getItem("ep_cart")||"[]");
+let favs = JSON.parse(localStorage.getItem("ep_favs")||"[]");
+function salvarCart(){ localStorage.setItem("ep_cart", JSON.stringify(cart)); }
+function toggleFav(id,e){ e.stopPropagation(); e.preventDefault();
+  favs = favs.includes(id) ? favs.filter(f=>f!==id) : [...favs,id];
+  localStorage.setItem("ep_favs", JSON.stringify(favs));
+  renderCatalogo(); renderFree(); if(cursoAtual) abrirCurso(cursoAtual.id);
+  toast(favs.includes(id)?"Adicionado aos favoritos ♥":"Removido dos favoritos");
+}
+function itemDoCart(id){ return cart.find(i=>i.id===id); }
+function precoItem(it){ return it.tipo==="combo" ? COMBOS.find(c=>c.id===it.id).preco : cursoPorId(it.id).preco; }
+function tituloItem(it){ return it.tipo==="combo" ? COMBOS.find(c=>c.id===it.id).titulo : cursoPorId(it.id).titulo; }
+function addCarrinho(id){
+  if(itemDoCart(id)){ abrirCarrinho(); return; }
+  cart.push({id, tipo:"curso"}); salvarCart(); atualizarCarrinho();
+  toast("Adicionado ao carrinho: "+cursoPorId(id).titulo); abrirCarrinho();
+}
+function addCombo(id){
+  if(itemDoCart(id)){ abrirCarrinho(); return; }
+  cart.push({id, tipo:"combo"}); salvarCart(); atualizarCarrinho();
+  toast("Combo adicionado ao carrinho"); abrirCarrinho();
+}
+function comprarAgora(id){ if(!itemDoCart(id)){ cart.push({id,tipo:"curso"}); salvarCart(); } atualizarCarrinho(); abrirCheckout(); }
+function comprarCombo(id){ if(!itemDoCart(id)){ cart.push({id,tipo:"combo"}); salvarCart(); } atualizarCarrinho(); abrirCheckout(); }
+function removerItem(id){ cart = cart.filter(i=>i.id!==id); salvarCart(); atualizarCarrinho(); renderCatalogo(); renderFree(); if(cursoAtual && !$("#detailView").classList.contains("hidden")) abrirCurso(cursoAtual.id); }
+function totalCart(){ return cart.reduce((s,it)=>s+precoItem(it),0); }
+function atualizarCarrinho(){
+  $("#cartCount").textContent = cart.length;
+  const body=$("#cartBody"), foot=$("#cartFoot");
+  if(!cart.length){
+    body.innerHTML = `<div style="text-align:center;padding:44px 10px;color:var(--muted)"><div style="font-size:46px">🛒</div><b style="color:var(--navy);display:block;margin:10px 0 4px">Seu carrinho está vazio</b>Adicione um curso para começar.</div>`;
+    foot.innerHTML = `<button class="btn btn-outline" style="width:100%" onclick="fecharCarrinho()">VER CURSOS</button>`;
+    return;
+  }
+  body.innerHTML = cart.map(it=>{
+    const ref = it.tipo==="combo" ? COMBOS.find(c=>c.id===it.id) : cursoPorId(it.id);
+    return `<div class="cart-item">
+      <div class="mini" style="background:${ref.grad||'var(--navy)'}">${ref.ico||"🎁"}</div>
+      <div style="min-width:0"><b>${tituloItem(it)}</b><span>${it.tipo==="combo" ? ref.horas+"h · combo" : ref.horas+"h · acesso vitalício"}</span>
+      <div style="font-weight:800;color:var(--navy)">${brl(precoItem(it))}</div></div>
+      <button class="rm-btn" onclick="removerItem('${it.id}')" aria-label="Remover">🗑</button></div>`;
+  }).join("");
+  const t = totalCart();
+  foot.innerHTML = `
+    <div class="total-row"><span>Subtotal</span><span>${brl(t)}</span></div>
+    <div class="total-row big"><span>Total</span><span>${brl(t)}</span></div>
+    <p>ou ${fmtInst(t)} no cartão · Pix com aprovação imediata · Garantia de 7 dias</p>
+    <button class="btn btn-yellow" style="width:100%" onclick="abrirCheckout()">FINALIZAR COMPRA</button>
+    <button class="btn btn-whats" style="width:100%;margin-top:9px" onclick="finalizarWhats()">💬 FINALIZAR PELO WHATSAPP</button>
+    <button class="btn btn-outline" style="width:100%;margin-top:9px" onclick="fecharCarrinho()">CONTINUAR COMPRANDO</button>`;
+}
+function abrirCarrinho(){ atualizarCarrinho(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); }
+function fecharCarrinho(){ $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); }
+
+/* ================= BUSCA / GRÁTIS / CONTA ================= */
+function buscar(e){ e.preventDefault(); filtroBusca=$("#searchInput").value.trim(); mostrarHome(); renderCatalogo();
+  setTimeout(()=>document.getElementById('cursos').scrollIntoView({behavior:'smooth'}),60);
+  if(filtroBusca) toast(`Resultados para “${filtroBusca}”`); }
+document.addEventListener("input", e=>{ if(e.target.id==="searchInput"){ filtroBusca=e.target.value.trim(); if(!$("#homeView").classList.contains("hidden")) renderCatalogo(); }});
+function acessarGratis(id){ toast("Curso grátis liberado! Verifique seu e-mail para criar a conta (demonstração)."); }
+function modalConta(){ toast("Cadastro gratuito: informe seu e-mail na página de checkout (demonstração)."); }
+function newsletter(e){ e.preventDefault(); toast("Inscrição feita! O minicurso gratuito foi enviado para seu e-mail."); e.target.reset(); }
+function verificarCertificado(e){ e.preventDefault(); const cod=prompt("Digite o código do certificado (ex.: EP-2026-XXXXXX):"); if(cod) toast("Certificado "+cod.toUpperCase()+" localizado — curso concluído com aproveitamento ✓ (demonstração)"); }
+
+/* ================= CHECKOUT ================= */
+let cupomPct = 0, metodoPay = "pix";
+function abrirCheckout(){
+  if(!cart.length){ toast("Seu carrinho está vazio."); return; }
+  fecharCarrinho(); mostrarView("checkoutView"); renderResumo(); popularParcelas();
+}
+function popularParcelas(){
+  const t = totalFinal(); const cheio = Math.max(1, parcelas(t));
+  const sel=$("#instSelect"); sel.innerHTML="";
+  for(let n=1;n<=cheio;n++){ const o=document.createElement("option"); o.value=n; o.textContent=`${n}× de ${brl(t/n)} ${n===1?"à vista":"sem juros"}`; sel.appendChild(o); }
+}
+function selPay(btn){
+  document.querySelectorAll(".pay-opt").forEach(b=>b.classList.remove("sel"));
+  btn.classList.add("sel"); metodoPay=btn.dataset.pay;
+  $("#payCartao").classList.toggle("hidden", metodoPay!=="cartao");
+  atualizarBotaoPay();
+}
+function atualizarBotaoPay(){
+  const t=totalFinal();
+  const rot = metodoPay==="pix" ? `PAGAR ${brl(t)} COM PIX` : metodoPay==="cartao" ? `PAGAR ${brl(t)} NO CARTÃO` : `GERAR BOLETO DE ${brl(t)}`;
+  $("#payBtn").textContent = rot;
+}
+function totalFinal(){ return Math.round(totalCart()*(1-cupomPct)*100)/100; }
+function renderResumo(){
+  $("#summaryItems").innerHTML = cart.map(it=>`<div class="summary-item"><span>${tituloItem(it)}</span><b>${brl(precoItem(it))}</b></div>`).join("");
+  const sub=totalCart(), desc=sub-cupomPct*sub, t=totalFinal();
+  $("#summaryTotals").innerHTML = `
+    <div class="total-row" style="margin-top:14px"><span>Subtotal</span><span>${brl(sub)}</span></div>
+    ${cupomPct?`<div class="total-row" style="color:var(--green)"><span>Cupom (${cupomPct*100}% OFF)</span><span>− ${brl(desc)}</span></div>`:""}
+    <div class="total-row big" style="border-top:1px solid var(--line);padding-top:12px;margin-top:6px"><span>Total</span><span>${brl(t)}</span></div>
+    <p style="font-size:12.5px;color:var(--muted)">ou ${fmtInst(t)} no cartão</p>`;
+  atualizarBotaoPay();
+}
+function aplicarCupom(){
+  const v=$("#couponInput").value.trim().toUpperCase(), msg=$("#couponMsg");
+  if(v==="ELETRICA10"||v==="ELEC10"){ cupomPct=0.10; msg.className="msg ok"; msg.textContent="Cupom aplicado: 10% de desconto ✓"; }
+  else if(v){ cupomPct=0; msg.className="msg err"; msg.textContent="Cupom inválido. Dica de teste: ELETRICA10"; }
+  renderResumo(); popularParcelas();
+}
+function finalizar(e){
+  e.preventDefault();
+  const nome=$("#ckName").value.trim(), email=$("#ckEmail").value.trim();
+  const btn=$("#payBtn"); btn.disabled=true; btn.textContent="PROCESSANDO...";
+  setTimeout(()=>{
+    const pedido="EP-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000);
+    const codCert="EP-2026-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    $("#orderCode").textContent=pedido;
+    const meio = metodoPay==="pix"?"Pix aprovado":metodoPay==="cartao"?"cartão aprovado":"boleto gerado";
+    $("#successMsg").textContent=`Obrigado, ${nome.split(" ")[0]}! Pagamento via ${meio} — seus cursos já estão liberados.`;
+    $("#certText").innerHTML=`Certificamos que <b>${nome}</b> concluiu <b>${cart.map(tituloItem).join(", ")}</b> na EletroPro Academy, com carga horária total de <b>${cart.reduce((s,it)=>s+(it.tipo==="combo"?COMBOS.find(c=>c.id===it.id).horas:cursoPorId(it.id).horas),0)}h</b>.`;
+    $("#certCode").textContent=codCert;
+    cart=[]; cupomPct=0; salvarCart(); atualizarCarrinho(); renderCatalogo(); renderFree();
+    btn.disabled=false;
+    mostrarView("successView");
+  },900);
+}
+
+/* ================= INIT ================= */
+aplicarConfig();
+renderCategorias(); renderFiltros(); renderCatalogo(); renderFree(); renderCombos(); renderTesti(); renderFaq();
+renderSlide(); reiniciarSlide(); atualizarCarrinho(); animarCounters();
+const obs=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) animarCounters(); }),{threshold:.4});
+obs.observe(document.querySelector(".stats"));
+</script>
+</body>
+</html>
